@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>app-git-contrib-viz | @jmjlabs Git Log Heatmap &amp; Streak Analytics</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="badge">jmjlabs</span>
+        <h1>app-git-contrib-viz</h1>
+      </div>
+
+      <div class="controls">
+        <select id="palette-select" aria-label="Color Scale">
+          <option value="emerald" selected>Palette: Forest Emerald</option>
+          <option value="monochrome">Palette: Matte Charcoal</option>
+          <option value="amber">Palette: Ochre Amber</option>
+        </select>
+        <label class="btn-outline file-btn">
+          Load git.log / .json <input id="file-input" type="file" hidden />
+        </label>
+        <button type="button" id="export-svg-btn" class="btn-primary">Export Vector .svg</button>
+        <button type="button" id="export-png-btn" class="btn-outline">Export .png</button>
+      </div>
+    </header>
+
+    <section class="kpi-grid">
+      <div class="kpi"><span>TOTAL COMMITS</span><strong id="k-total">0</strong></div>
+      <div class="kpi"><span>CURRENT STREAK</span><strong id="k-curr">0 days</strong></div>
+      <div class="kpi"><span>LONGEST STREAK</span><strong id="k-long">0 days</strong></div>
+      <div class="kpi"><span>ACTIVE DAYS / PEAK</span><strong id="k-active">0 / 0</strong></div>
+      <div class="kpi"><span>BUSIEST DAY</span><strong id="k-dow">--</strong></div>
+    </section>
+
+    <section class="card heatmap-card">
+      <div class="card-head">
+        <span class="card-title">53-WEEK QUARTILE CONTRIBUTION CALENDAR</span>
+        <span id="hover-readout" class="hover-readout">Hover any day cell to inspect commits</span>
+      </div>
+      <div class="canvas-scroll">
+        <canvas id="heatmap-canvas" width="900" height="165"></canvas>
+      </div>
+    </section>
+
+    <div class="bottom-grid">
+      <section class="card">
+        <div class="card-title">INGEST GIT LOG (`git log --pretty=format:"%H|%an|%aI"`) OR JSON</div>
+        <textarea id="log-input" rows="10" spellcheck="false" aria-label="Git Commit Stream"></textarea>
+      </section>
+
+      <section class="card">
+        <div class="card-title">HOURLY PUNCHCARD (UTC) &amp; AUTHOR BREAKDOWN</div>
+        <canvas id="punchcard-canvas" width="520" height="150"></canvas>
+        <div id="authors-list" class="authors-list"></div>
+      </section>
+    </div>
+  </div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

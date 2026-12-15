@@ -1,0 +1,17 @@
+{
+  "name": "@jmjlabs/app-git-contrib-viz",
+  "version": "1.0.0",
+  "description": "Git commit log & contribution heatmap analytics engine parsing git-log streams and JSON event dumps into 53-week quartile calendars, streak metrics, hourly punchcards, Canvas 2D views, and embeddable Vector SVGs.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "bun run scripts/build.ts",
+    "test": "bun test",
+    "typecheck": "bunx tsc --noEmit",
+    "lint": "bunx tsc --noEmit"
+  },
+  "devDependencies": {
+    "bun-types": "^1.2.0",
+    "typescript": "^5.7.0"
+  }
+}
